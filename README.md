@@ -352,3 +352,39 @@ The final environment was validated with full load-balancer failover, Docker Swa
 **Technologies:** Cisco FTD/FMC, SKUDONET, Docker Swarm, Jitsi, Jitsi Videobridge, HAProxy, Coturn, Ansible, Grafana, Prometheus, VictoriaMetrics, VMware, Linux, DNS, TLS, WebRTC.
 
 
+## VMware vCenter Authentication Failure Caused by Expired Certificates
+
+**Problem:**
+
+The vSphere Client stopped allowing users to log in, returning an error while fetching identity providers. The management interface remained reachable and most VMware services appeared healthy, but internal SSO authentication was failing.
+
+**Solution:**
+
+Investigated DNS resolution, service health, proxy logs, SSO logs and the certificates stored in VECS. Identified five expired Solution User certificates that prevented VMware services from authenticating against SSO. The logs confirmed the failure with repeated “Solution user cert is not valid” errors.
+
+Verified recovery options, created a recovery snapshot and used Broadcom’s official vCert utility to replace all six Solution User certificates with VMCA-signed certificates. The process updated the certificate stores, service-principal registrations and associated vCenter extension thumbprints.
+
+Restarted VMware management services and confirmed that normal vSphere Client login worked again. Follow-up checks showed all six active Solution User certificates as valid, with matching registrations and extension thumbprints. No reboot of the vCenter appliance or ESXi hosts was required.
+
+Documented the root cause, repair procedure and remaining certificate-health findings for separate follow-up.
+
+**Technologies:** VMware vSphere, vCenter, ESXi, SSO, VECS, VMCA, vCert, PKI, Linux.
+
+
+## Visitor Management System — Architecture and Backend Development
+
+**Problem:**
+
+A new visitor-management solution required a backend capable of identifying employees, checking their availability, routing visitors to the appropriate department and managing check-in, badges and checkout. The workflows needed to connect organizational information, calendar availability, Teams presence and IT ServiceDesk routing.
+
+**Solution:**
+
+Designed the technical architecture and developed a PowerShell backend proof of concept. Implemented organizational and employee lookup through Microsoft Entra ID, identity resolution and availability checks combining Exchange/EWS calendar information with repeated Teams-presence checks through Microsoft Graph.
+
+Developed workflows for reception check-in, visits to known employees, IT ServiceDesk routing, active-visit tracking, badge management and QR-based checkout. Added backend status checks, stale-visit maintenance and notification testing.
+
+Prepared a documented handoff for GUI integration, including the architecture, workflow descriptions, backend interface contract, script-to-button mapping and known integration gaps. This established how the frontend should call the backend functions and handle their results.
+
+The backend was developed as a functional proof of concept. GUI integration, shared database storage, production authentication, retention requirements and reliable end-to-end notification delivery remain part of the production-readiness work.
+
+**Technologies:** PowerShell, Microsoft Entra ID, Microsoft Graph, Exchange/EWS, Microsoft Teams, ServiceDesk integration, QR codes.
