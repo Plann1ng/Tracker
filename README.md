@@ -388,3 +388,28 @@ Prepared a documented handoff for GUI integration, including the architecture, w
 The backend was developed as a functional proof of concept. GUI integration, shared database storage, production authentication, retention requirements and reliable end-to-end notification delivery remain part of the production-readiness work.
 
 **Technologies:** PowerShell, Microsoft Entra ID, Microsoft Graph, Exchange/EWS, Microsoft Teams, ServiceDesk integration, QR codes.
+
+
+## Windows Server 2025 – Duplicate Machine SID Remediation
+
+**Problem:**
+
+Three production Windows Server 2025 servers hosting critical LifeCare services experienced RDP authentication failures despite having functional network connectivity and open RDP ports.
+
+Investigation of Windows Security and LSA event logs revealed NTLM authentication failures caused by identical machine SIDs across the three servers, most likely originating from improper VM cloning. Recent Microsoft security hardening exposed this previously undetected issue.
+
+Rebuilding the servers would have required significant application reconfiguration, downtime and coordination with external application providers.
+
+**Solution:**
+
+Designed an isolated VMware testing environment using full clones of production servers and a dedicated virtual switch without physical uplinks. Reproduced the authentication failure and evaluated SIDCHG as an alternative to rebuilding the affected servers.
+
+Developed a PowerShell-based pre- and post-change auditing procedure covering Windows services, local identities, NTFS permissions, scheduled tasks, certificates, IIS configuration and DPAPI encryption. Successfully validated the SID change and restored RDP authentication within the isolated environment without identifying harmful regressions within the tested scope.
+
+Following successful laboratory validation, coordinated a production maintenance window, verified Veeam backups, created VMware recovery snapshots and gracefully stopped LifeCare and IIS services.
+
+Successfully regenerated unique machine SIDs across all three production servers while preserving existing Active Directory secure channels, application configurations and service availability. Post-change checks confirmed successful Windows restarts and operational application services.
+
+The remediation eliminated the duplicate machine SIDs without requiring operating system reinstallation or application redeployment. Temporary laboratory infrastructure and maintenance snapshots were subsequently cleaned up.
+
+**Technologies:** Windows Server 2025, VMware vSphere, ESXi, SIDCHG, Active Directory, PowerShell, NTLM, RDP, LSA, IIS, DPAPI, PKI, Veeam Backup & Replication.
