@@ -413,3 +413,33 @@ Successfully regenerated unique machine SIDs across all three production servers
 The remediation eliminated the duplicate machine SIDs without requiring operating system reinstallation or application redeployment. Temporary laboratory infrastructure and maintenance snapshots were subsequently cleaned up.
 
 **Technologies:** Windows Server 2025, VMware vSphere, ESXi, SIDCHG, Active Directory, PowerShell, NTLM, RDP, LSA, IIS, DPAPI, PKI, Veeam Backup & Replication.
+
+
+## Enterprise Hybrid Cloud Disaster Recovery – Azure & Veeam
+
+**Problem:**
+
+The organization required a comprehensive disaster recovery solution capable of restoring critical infrastructure and business services in the event of a complete on-premises infrastructure failure, ransomware attack or physical data center disaster.
+
+While existing backup infrastructure provided protection against individual server failures and data loss, a geographically independent recovery environment was required to ensure business continuity during a larger infrastructure disaster.
+
+**Solution:**
+
+Designed and implemented a hybrid cloud disaster recovery architecture integrating the existing VMware vSphere infrastructure with Veeam Backup & Replication, immutable backup storage, Veeam Data Cloud Vault and Microsoft Azure.
+
+The architecture incorporates:
+
+- Geographically independent and immutable off-site backup storage.
+- A warm disaster recovery environment in Microsoft Azure.
+- Infrastructure dependency mapping and prioritized recovery groups.
+- Recovery sequencing for Active Directory, DNS, databases, file servers and business-critical applications.
+- Network segmentation, routing and security considerations for the secondary environment.
+- Defined Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO).
+- Documented disaster recovery procedures and controlled service restoration workflows.
+- Cloud cost optimization without maintaining an unnecessarily expensive, fully operational secondary data center.
+
+The solution provides the organization with a structured recovery capability independent of the primary physical infrastructure, improving organizational resilience against ransomware, infrastructure failure and major disasters while maintaining control over operational costs.
+
+**Technologies:** Microsoft Azure, VMware vSphere, Veeam Backup & Replication, Veeam Data Cloud Vault, Immutable Storage, Active Directory, Network Security, Disaster Recovery Architecture and Business Continuity Planning.
+
+**Status:** Implemented.
