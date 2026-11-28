@@ -442,4 +442,86 @@ The solution provides the organization with a structured recovery capability ind
 
 **Technologies:** Microsoft Azure, VMware vSphere, Veeam Backup & Replication, Veeam Data Cloud Vault, Immutable Storage, Active Directory, Network Security, Disaster Recovery Architecture and Business Continuity Planning.
 
-**Status:** Implemented.
+**Figure:** High-level hybrid disaster recovery architecture combining on-prem VMware, Veeam, immutable storage, Veeam Data Cloud Vault and Microsoft Azure warm DR.
+
+flowchart LR
+    U[IT Operations / DR Runbook] --> VBR[Veeam Backup & Replication]
+
+    subgraph PROD[Primary Production Environment - On-Prem VMware vSphere]
+        VC[vCenter / ESXi Cluster]
+
+        subgraph CRIT[Priority Recovery Group 1 - Core Infrastructure]
+            AD[Active Directory / DNS]
+            DB[SQL / Core Databases]
+        end
+
+        subgraph APPS[Priority Recovery Group 2 - Business Services]
+            FILES[File Servers]
+            MAIL[Mail / Collaboration]
+            APPSRV[Application Servers]
+            MGMT[Management / Monitoring / Security Systems]
+        end
+
+        VC --> AD
+        VC --> DB
+        VC --> FILES
+        VC --> MAIL
+        VC --> APPSRV
+        VC --> MGMT
+    end
+
+    VC --> VBR
+
+    subgraph BACKUP[Backup & Protection Layer]
+        IMM[Immutable Backup Repository]
+        VDC[Veeam Data Cloud Vault]
+    end
+
+    VBR --> IMM
+    VBR --> VDC
+
+    subgraph AZ[Microsoft Azure - Sweden Region Warm DR]
+        VNET[Azure Virtual Network / Segmentation]
+
+        subgraph COREAZ[Recovered Core Services]
+            AZAD[Recovered AD / DNS]
+            AZDB[Recovered Databases]
+        end
+
+        subgraph APPAZ[Recovered Business Services]
+            AZFILE[Recovered File Servers]
+            AZMAIL[Recovered Mail / Collaboration]
+            AZAPP[Recovered Application Servers]
+            AZMGMT[Recovered Management / Security Systems]
+        end
+
+        VNET --> AZAD
+        VNET --> AZDB
+        VNET --> AZFILE
+        VNET --> AZMAIL
+        VNET --> AZAPP
+        VNET --> AZMGMT
+    end
+
+    IMM -. Recovery Source .-> VBR
+    VDC -. Secondary Recovery Source .-> VBR
+    VBR -->|Restore / Replica / Recovery Orchestration| AZ
+
+    subgraph DRFLOW[Recovery Logic]
+        RPO[RPO Target: ~4 hours]
+        RTO[RTO Target: ~2-12 hours for critical services]
+        ORDER[Recovery Order:
+        1. AD / DNS
+        2. Databases
+        3. File / Mail / Applications
+        4. Remaining services]
+        MANUAL[Manual DR Runbook / Controlled Failover]
+    end
+
+    U --> MANUAL
+    MANUAL --> ORDER
+    MANUAL --> RPO
+    MANUAL --> RTO
+
+
+
