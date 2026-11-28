@@ -444,6 +444,7 @@ The solution provides the organization with a structured recovery capability ind
 
 **Figure:** High-level hybrid disaster recovery architecture combining on-prem VMware, Veeam, immutable storage, Veeam Data Cloud Vault and Microsoft Azure warm DR.
 
+```mermaid
 flowchart LR
     U[IT Operations / DR Runbook] --> VBR[Veeam Backup & Replication]
 
@@ -522,6 +523,5 @@ flowchart LR
     MANUAL --> ORDER
     MANUAL --> RPO
     MANUAL --> RTO
-
-
+```
 
