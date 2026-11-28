@@ -306,7 +306,7 @@ VPN connections are being re-established in corporational network after working 
 **Solution:**
 After digging further onto the VPN profile that is currently used one thing makes impression, the TrustedNetworkPolicy for the VPN profile is at "Pause" which means if the users allocate from an untrusted network towards trusted the VPN connection will be paused and upon leaving it will resume the session, however the client sometimes does not recognize the office quickly or consistently enough as trusted, and because Pause keeps the old VPN session around, that can leave the laptop in a half-wrong network state which triggers Auto-Reconnect within trusted network, The solution is simply to end the current session with "Disconnect" option upon entering trusted network which clears the session and prevents mismatches or half-states
 
-## IDP stopps working after firewall update
+## IDP disfucntions after firewall update
 **Problem:**
 After upgrading corporational firewalls to a newer patch due to certain bugs the organizational IDP stops passing traffic even though no ACL changes were ever changed for this particular flow. As temporary solution FastPath was implemented,however RCA is neccesarry. The IDP uses VXLAN connections on top of regular datapath. This is critical for the current corporation as access to all organization specific services are being verified over this solution. If this does not work the organization have no visible face or everyday services on the public and/or the private network.
 
