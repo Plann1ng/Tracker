@@ -3,6 +3,12 @@
 This repository contains a curated list of real-world networking, security, and infrastructure issues I have worked on, documented in a **Problem / Solution** format.
 **NOTE**: All operations mentioned below have been documented with RCA and Solution and preversed following the company's policy as future guide and reference.
 
+> **Professional References:** Selected customer feedback and
+> satisfaction ratings from my time as a Technical Consulting
+> Engineer at Cisco TAC are available in the
+> [Customer Feedback & Professional Recognition](#customer-feedback--professional-recognition)
+> section at the end of this portfolio.
+
 ---
 
 ## VPN Certificate Prompt During Windows 11 OOBE
@@ -525,3 +531,9 @@ flowchart LR
     MANUAL --> RTO
 ```
 
+## Customer Feedback & Professional Recognition
+
+The following document contains selected direct customer
+feedback received during my consulting career at Cisco.
+
+📄 [Customer Feedbacks — Cisco TAC](./Customer_Feedbacks.pdf)
